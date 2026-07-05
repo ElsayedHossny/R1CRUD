@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 
 export default function Home() {
   const [Name, setName] = useState("");
@@ -16,8 +16,6 @@ export default function Home() {
           : product,
       );
       setAllProducts(updated);
-      const sum = updated.reduce((acc, p) => acc + Number(p.Price || 0), 0);
-      setTotalPrice(sum);
       setisUpdate(false);
       setEditId(null);
     } else {
@@ -26,10 +24,8 @@ export default function Home() {
         Name: Name,
         Price: Price,
       };
-      setTotalPrice(TotalPrice + Number(Price));
       setAllProducts([...AllProducts, newProduct]);
     }
-
     setName("");
     setPrice("");
   }
@@ -45,8 +41,14 @@ export default function Home() {
   function handelDelete(id) {
     const filtered = AllProducts.filter((product) => product.id !== id);
     setAllProducts(filtered);
-    const sum = filtered.reduce((acc, p) => acc + Number(p.Price || 0), 0);
-    setTotalPrice(sum);
+  }
+
+  const derivedTotal = useMemo(() => {
+    return AllProducts.reduce((sum, p) => sum + Number(p.Price || 0), 0);
+  }, [AllProducts]);
+
+  if (TotalPrice !== derivedTotal) {
+    setTotalPrice(derivedTotal);
   }
 
   return (
