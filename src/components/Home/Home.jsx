@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import About from "../About/About";
 
 export default function Home() {
   const [Name, setName] = useState("");
@@ -7,6 +8,10 @@ export default function Home() {
   const [TotalPrice, setTotalPrice] = useState(0);
   const [isUpdate, setisUpdate] = useState(false);
   const [editId, setEditId] = useState(null);
+
+  function sayed(x) {
+    console.log(x);
+  }
 
   function handelSubmit() {
     if (isUpdate) {
@@ -134,6 +139,7 @@ export default function Home() {
           </table>
         </div>
       </div>
+      {/* <About xx={Name} sayed={sayed} /> */}
     </>
   );
 }
