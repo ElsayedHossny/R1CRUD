@@ -24,6 +24,9 @@ export default function Home() {
         Name: Name,
         Price: Price,
       };
+      // const arr = [...AllProducts];
+      // arr.push(newProduct);
+      // setAllProducts(arr);
       setAllProducts([...AllProducts, newProduct]);
     }
     setName("");
